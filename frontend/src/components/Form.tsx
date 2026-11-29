@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Trash, ImageUp } from "../assets/svg/Icons";
+import { PillNav } from "./SelectNav";
 
 export default function Form() {
   const initialForm = {
@@ -132,29 +133,16 @@ export default function Form() {
               ) : null}
             </div>
           </div>
-          <div>
-            {/* <select
-              name="estado"
-              id="estado"
-              value={form.estado}
-              onChange={handleChange}
-            >
-              <option value="borrador">Borrador</option>
-              <option value="revision">Revisión</option>
-              <option value="publicado">Publicar</option>
-              <option value="archivado">Archivar</option>
-            </select> */}
-            <ul className="relative grid grid-cols-4 place-items-center py-2 text-sm border border-(--gray-900) rounded-full">
-              <li className="1fr active:font-bold">Borrador</li>
-              <li className="1fr active:font-bold">Revisión</li>
-              <li className="1fr active:font-bold">Publicar</li>
-              <li className="1fr active:font-bold">Archivar</li>
-              {/* elemento pill */}
-              <li className="1fr absolute left-1/8 bg-(--secondary-color)">
-                aquí
-              </li>
-            </ul>
-          </div>
+          {/* SELECT ESTADOS */}
+          <PillNav
+            defaultValue="borrador"
+            onValueChange={(val) => console.log("Seleccionado:", val)}
+          >
+            <PillNav.Item value="borrador">Borrador</PillNav.Item>
+            <PillNav.Item value="revision">Revisión</PillNav.Item>
+            <PillNav.Item value="publicar">Publicar</PillNav.Item>
+            <PillNav.Item value="archivar">Archivar</PillNav.Item>
+          </PillNav>
           {/* BOTÓN SUBMIT */}
           <div className="w-full">
             <button

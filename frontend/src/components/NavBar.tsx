@@ -37,7 +37,7 @@ export default function NavBar() {
           </Link>
         </ul>
         <ul>
-          <div className="flex flex-row justify-between items-center gap-2 px-2 py-2 bg-(--gray-300) rounded-full">
+          <div className="flex flex-row justify-between items-center gap-2 px-2 py-2 bg-(--gray-600) rounded-full">
             <label htmlFor="search">
               <Search size={18} />
             </label>
