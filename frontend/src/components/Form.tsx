@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { Trash, ImageUp } from "../assets/svg/Icons";
 import { PillNav } from "./SelectNav";
+import { Squircle } from "@squircle-js/react";
+import { SquircleField } from "./SquircleField";
 
 export default function Form() {
   const initialForm = {
@@ -8,7 +10,7 @@ export default function Form() {
     subtitulo: "",
     cuerpo: "",
     resumen: "",
-    imagen: null,
+    imagen: null as File | null,
     estado: "borrador",
   };
   const [nombreArchivo, setNombreArchivo] = useState("Seleccionar");
@@ -50,6 +52,12 @@ export default function Form() {
     setForm((prev) => ({ ...prev, imagen: null }));
   };
 
+  const isPreparado =
+    form.titulo === "" ||
+    form.subtitulo === "" ||
+    form.cuerpo === "" ||
+    form.resumen === "";
+
   const submitForm = (e: any) => {
     e.preventDefault();
 
@@ -58,56 +66,58 @@ export default function Form() {
     return form;
   };
 
-  const isPreparado =
-    form.titulo === "" ||
-    form.subtitulo === "" ||
-    form.cuerpo === "" ||
-    form.resumen === "";
-
   return (
     <>
       <form onSubmit={submitForm} className="grid grid-cols-2 gap-30 px-10">
         {/* PRIMERA PARTE - IZQ */}
-        <div className="grid grid-col-4 justify-baseline items-start gap-10 px-8 py-2">
+        <div className="grid grid-col-4 justify-baseline items-start gap-4 px-8 py-2">
           <div className="w-full flex flex-col justify-start items-start gap-2">
             <label htmlFor="titulo" className="text-xl w-full">
               Título
             </label>
-            <input
-              type="text"
-              name="titulo"
-              id="titulo"
-              maxLength={200}
-              value={form.titulo}
-              onChange={handleChange}
-              className="w-full text-xl px-6 py-2 rounded-xl border border-(--gray-900) focus:border-(--accent-color)/80 focus:outline-none focus:ring-4 focus:ring-(--secondary-color) transition-all transform duration-150"
-            />
+            {/* Squircle exterior: simula el anillo (ring) al hacer foco */}
+            <SquircleField radius={22}>
+              <input
+                type="text"
+                name="titulo"
+                id="titulo"
+                maxLength={200}
+                value={form.titulo}
+                onChange={handleChange}
+                className="w-full text-xl bg-transparent outline-none"
+              />
+            </SquircleField>
           </div>
           <div className="w-full flex flex-col justify-start items-start gap-2">
-            <label htmlFor="subtitulo" className="text-lg w-full">
+            <label htmlFor="subtitulo" className="text-xl w-full">
               Subtítulo
             </label>
-            <input
-              type="text"
-              name="subtitulo"
-              id="subtitulo"
-              maxLength={255}
-              value={form.subtitulo}
-              onChange={handleChange}
-              className="w-full text-lg px-6 py-2 rounded-xl border border-(--gray-900) focus:border-(--accent-color)/80 focus:outline-none focus:ring-4 focus:ring-(--secondary-color) transition-all transform duration-150"
-            />
+            <SquircleField radius={22}>
+              <input
+                type="text"
+                name="subtitulo"
+                id="subtitulo"
+                maxLength={255}
+                value={form.subtitulo}
+                onChange={handleChange}
+                className="w-full text-xl bg-transparent outline-none"
+              />
+            </SquircleField>
           </div>
-          <div className="flex flex-col justify-start items-start gap-2">
+          <Squircle
+            cornerRadius={22}
+            cornerSmoothing={1}
+            className="flex flex-col justify-center items-center gap-2 border border-(--gray-900)"
+          >
             <label
               htmlFor="imagen"
-              className="min-w-full min-h-full flex flex-col justify-center items-center border border-dotted border-(--gray-900) rounded-3xl"
+              className="min-w-full min-h-full flex flex-col justify-center items-center"
             >
               {preview ? (
                 <img
                   src={preview}
                   alt="preview imagen seleccionada"
-                  width={300}
-                  className="py-16"
+                  className="w-full px-6 py-8"
                 />
               ) : (
                 <ImageUp className="my-16" />
@@ -120,8 +130,7 @@ export default function Form() {
               onChange={handleChangeImage}
               className="hidden"
             />
-            <div className="w-full flex flex-row justify-between items-center px-6 py-2">
-              <span>{nombreArchivo}</span>
+            <div className="w-full flex flex-row justify-center items-center pb-2">
               {preview ? (
                 <button
                   type="button"
@@ -130,9 +139,11 @@ export default function Form() {
                 >
                   <Trash size={16} />
                 </button>
-              ) : null}
+              ) : (
+                <p className="">{nombreArchivo}</p>
+              )}
             </div>
-          </div>
+          </Squircle>
           {/* SELECT ESTADOS */}
           <PillNav
             defaultValue="borrador"
@@ -144,50 +155,57 @@ export default function Form() {
             <PillNav.Item value="archivar">Archivar</PillNav.Item>
           </PillNav>
           {/* BOTÓN SUBMIT */}
-          <div className="w-full">
+          <Squircle
+            cornerRadius={20}
+            cornerSmoothing={1}
+            className="w-full border border-(--gray-900)"
+          >
             <button
               type="submit"
               disabled={isPreparado}
               className="
-                w-full text-2xl font-bold px-8 py-2 border border-(--gray-900)
+                w-full text-xl font-bold px-8 py-2 
                 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {form.estado === "borrador" || form.estado === "revision"
                 ? "Guardar"
-                : form.estado === "publicado"
+                : form.estado === "publicar"
                   ? "Publicar"
                   : "Archivar"}
             </button>
-          </div>
+          </Squircle>
         </div>
 
         {/* SEGUNDA PARTE - DCHA */}
-        <div className="w-full grid grid-col-4 gap-10 px-8 py-2">
-          <div className="cols-span-3 w-full flex flex-col justify-start items-start gap-2 rounded-[36px]">
+        <div className="w-full flex flex-col gap-4 px-8 py-2">
+          <div className="flex-3 w-full flex flex-col justify-start items-start gap-2">
             <label htmlFor="cuerpo" className="text-xl">
               Cuerpo
             </label>
-            <textarea
-              name="cuerpo"
-              id="cuerpo"
-              value={form.cuerpo}
-              onChange={handleChange}
-              className="resize-none size-full p-8 rounded-[22px] border border-(--gray-900) focus:border-(--accent-color)/80 focus:outline-none focus:ring-4 focus:ring-(--secondary-color) transition-all transform duration-150"
-            ></textarea>
+            <SquircleField radius={28} className="size-full">
+              <textarea
+                name="cuerpo"
+                id="cuerpo"
+                value={form.cuerpo}
+                onChange={handleChange}
+                className="resize-none size-full outline-none"
+              ></textarea>
+            </SquircleField>
           </div>
-          <div className="cols-span-1 w-full flex flex-col justify-start items-start gap-2">
+          <div className="flex-1 w-full flex flex-col justify-start items-start gap-2">
             <label htmlFor="resumen" className="text-xl">
               Resumen
             </label>
-            <input
-              type="text"
-              name="resumen"
-              id="resumen"
-              maxLength={255}
-              value={form.resumen}
-              onChange={handleChange}
-              className="w-full text-lg px-6 py-2 line-clamp-3 rounded-xl border border-(--gray-900) focus:border-(--accent-color)/80 focus:outline-none focus:ring-4 focus:ring-(--secondary-color) transition-all transform duration-150"
-            />
+            <SquircleField radius={22} className="size-full">
+              <textarea
+                name="resumen"
+                id="resumen"
+                rows={2}
+                value={form.resumen}
+                onChange={handleChange}
+                className="resize-none size-full outline-none"
+              ></textarea>
+            </SquircleField>
           </div>
         </div>
       </form>

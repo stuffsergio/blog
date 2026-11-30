@@ -2,6 +2,7 @@ import { Home, Search, Menu, X } from "../assets/svg/Icons";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { Squircle } from "@squircle-js/react";
 
 export default function NavBar() {
   const [openMenu, setOpenMenu] = useState(false);
@@ -30,14 +31,22 @@ export default function NavBar() {
         )}
       </AnimatePresence>
 
-      <nav className="flex flex-row justify-center items-center gap-3 px-4 py-2 rounded-full border border-gray-200 shadow-sm shadow-white bg-white backdrop-blur-xl">
+      <Squircle
+        cornerRadius={24}
+        cornerSmoothing={1}
+        className="flex flex-row justify-center items-center gap-3 px-4 py-2 rounded-full border border-gray-200 shadow-sm shadow-white bg-white backdrop-blur-xl"
+      >
         <ul>
           <Link to={"/"}>
             <Home size={18} />
           </Link>
         </ul>
         <ul>
-          <div className="flex flex-row justify-between items-center gap-2 px-2 py-2 bg-(--gray-600) rounded-full">
+          <Squircle
+            cornerRadius={16}
+            cornerSmoothing={1}
+            className="flex flex-row justify-between items-center gap-2 px-2 py-2 bg-(--gray-600) rounded-full"
+          >
             <label htmlFor="search">
               <Search size={18} />
             </label>
@@ -78,14 +87,14 @@ export default function NavBar() {
                 </AnimatePresence>
               )}
             </div>
-          </div>
+          </Squircle>
         </ul>
         <ul className="flex flex-row">
           <button onClick={() => setOpenMenu(!openMenu)}>
             {openMenu ? <X size={18} /> : <Menu size={18} />}
           </button>
         </ul>
-      </nav>
+      </Squircle>
     </div>
   );
 }
