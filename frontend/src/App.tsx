@@ -1,22 +1,18 @@
-import "./App.css";
-import NavBar from "./components/NavBar";
-import Form from "./components/Form";
+import Home from "./pages/Home";
+import Buscador from "./pages/Buscador";
+import { Routes, Route } from "react-router-dom";
 
 function App() {
   // Lógica de detección de teclas
   // En un futuro...
 
   return (
-    <>
-      <div className="h-screen py-6">
-        <div>
-          <NavBar />
-        </div>
-        <div>
-          <Form />
-        </div>
-      </div>
-    </>
+    <Routes>
+      <Route>
+        <Route index element={<Home />} />
+        <Route path={"/buscar"} element={<Buscador />} />
+      </Route>
+    </Routes>
   );
 }
 

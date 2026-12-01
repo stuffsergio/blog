@@ -2,17 +2,15 @@
 
 @font-face {
   font-family: "HovesRegular";
-  src: url("../public/fonts/TT\ Hoves\ Pro\ Trial\ Regular.woff2")
-    format("woff2");
+  src: url("../fonts/TT\ Hoves\ Pro\ Trial\ Regular.woff2") format("woff2");
 }
 @font-face {
   font-family: "HovesMedium";
-  src: url("../public/fonts/TT\ Hoves\ Pro\ Trial\ Medium.woff2")
-    format("woof2");
+  src: url("../fonts/TT\ Hoves\ Pro\ Trial\ Medium.woff2") format("woof2");
 }
 @font-face {
   font-family: "HovesBold";
-  src: url("../public/fonts/TT\ Hoves\ Pro\ Trial\ Bold.woff2") format("woof2");
+  src: url("../fonts/TT\ Hoves\ Pro\ Trial\ Bold.woff2") format("woof2");
 }
 
 :root {

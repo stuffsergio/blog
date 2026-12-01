@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Trash, ImageUp } from "../assets/svg/Icons";
-import { PillNav } from "./SelectNav";
+import { PillNav } from "./PillNav";
 import { Squircle } from "@squircle-js/react";
 import { SquircleField } from "./SquircleField";
 
