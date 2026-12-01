@@ -2,9 +2,31 @@ import { type Articulo } from "../modelos/Articulo";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
-export async function obtenerTodosArticulos(): Promise<Articulo[]> {
-  const res = await fetch(`${BACKEND_URL}/api/articulos/todos`);
-  const data = await res.json();
+if (!BACKEND_URL)
+  throw new Error("La variable de entorno BACKEND_URL no está definida");
 
-  return data;
+export async function obtenerTodosArticulos(
+  signal?: AbortSignal,
+): Promise<Articulo[]> {
+  const res = await fetch(`${BACKEND_URL}/api/articulos/todos`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    signal,
+  });
+
+  if (!res.ok) {
+    throw new Error(
+      `Error al obtener artículos: ${res.status} - ${res.statusText}`,
+    );
+  }
+
+  const data: unknown = await res.json();
+
+  if (Array.isArray(data)) {
+    throw new Error("El formato de respuesta del servidor no es válido");
+  }
+
+  return data as Articulo[];
 }
