@@ -23,8 +23,9 @@ export async function obtenerTodosArticulos(
   }
 
   const data: unknown = await res.json();
+  console.log(data);
 
-  if (Array.isArray(data)) {
+  if (!Array.isArray(data)) {
     throw new Error("El formato de respuesta del servidor no es válido");
   }
 
