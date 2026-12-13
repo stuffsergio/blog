@@ -31,3 +31,24 @@ export async function obtenerTodosArticulos(
 
   return data as Articulo[];
 }
+
+export async function crearArticulo(
+  info: any,
+  signal?: AbortSignal,
+): Promise<Articulo> {
+  const res = await fetch(`${BACKEND_URL}/api/articulos`, {
+    method: "POST",
+    body: info,
+    signal,
+  });
+
+  if (!res.ok)
+    throw new Error(
+      `Error al crear un nuevo artículo: ${res.status} - ${res.statusText}`,
+    );
+
+  const data: unknown = await res.json();
+  console.log(data);
+
+  return data as Articulo;
+}

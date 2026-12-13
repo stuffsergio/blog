@@ -64,13 +64,8 @@ export async function obtenerBlogPorTitulo(req, res, next) {
 
 export async function crearBlog(req, res, next) {
   try {
-    const id = req.params.id;
-    const { title, subtitle, body, resume, image, status } = req.body;
-
-    const blogEncontrado = await getBlogById(id);
-
-    if (blogEncontrado)
-      throw new AppError("Ya existe un blog con esos datos", 404);
+    const { title, subtitle, body, resume, status } = req.body;
+    const image = req.file ? req.file.filename : null;
 
     const blog = await createBlog({
       title,

@@ -5,7 +5,7 @@ export interface ArticuloPreview {
   titulo: string;
   resumen: string;
   estado: Estado;
-  creadoEn: string;
+  created_at: string;
 }
 
 export interface Articulo {
@@ -16,5 +16,5 @@ export interface Articulo {
   resumen: string;
   imagen: File;
   estado: Estado;
-  creadoEn: string;
+  created_at: string;
 }

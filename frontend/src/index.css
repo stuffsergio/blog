@@ -12,6 +12,10 @@
   font-family: "HovesBold";
   src: url("../fonts/TT\ Hoves\ Pro\ Trial\ Bold.woff2") format("woof2");
 }
+@font-face {
+  font-family: "PaperMonoLight";
+  src: url("../fonts/PaperMono-Light.woff2") format("woof2");
+}
 
 :root {
   --accent-color: #ffda7d;
@@ -30,8 +34,13 @@
 
 body {
   font-family: "HovesRegular", sans-serif;
-  background-color: var(--gray-300);
+  /*background-color: var(--gray-300);*/
+  background-color: white;
   color: var(--shade-800);
+}
+
+#mono {
+  font-family: "PaperMonoLight", sans-serif;
 }
 
 /* Chrome, Safari, Edge y Opera */

@@ -3,6 +3,9 @@ import { Trash, ImageUp } from "../assets/svg/Icons";
 import { PillNav } from "./PillNav";
 import { Squircle } from "@squircle-js/react";
 import { SquircleField } from "./SquircleField";
+import { AnimatePresence, motion } from "motion/react";
+import { type Articulo } from "../modelos/Articulo";
+import { crearArticulo } from "../api/articles";
 
 export default function Form() {
   const initialForm = {
@@ -16,6 +19,7 @@ export default function Form() {
   const [nombreArchivo, setNombreArchivo] = useState("Seleccionar");
   const [preview, setPreview] = useState<string | null>(null);
   const [form, setForm] = useState(initialForm);
+  const labelActual = form.estado;
 
   const handleChange = (e: any) => {
     const { name, value } = e.target;
@@ -58,12 +62,29 @@ export default function Form() {
     form.cuerpo === "" ||
     form.resumen === "";
 
-  const submitForm = (e: any) => {
+  const submitForm = async (e: any) => {
     e.preventDefault();
+    console.log("Empieza el envío del form...");
 
-    console.log("Submitting...");
+    try {
+      const formData = new FormData();
+      formData.append("title", form.titulo);
+      formData.append("subtitle", form.subtitulo);
+      formData.append("body", form.cuerpo);
+      formData.append("resume", form.resumen);
+      if (form.imagen) formData.append("image", form.imagen as File);
+      formData.append("status", form.estado);
 
-    return form;
+      const data: Articulo = await crearArticulo(formData);
+
+      console.log("DATA: ", data);
+
+      console.log("Submitting...");
+
+      return form;
+    } catch (err) {
+      console.log("Error en el envío del formulario", err);
+    }
   };
 
   return (
@@ -81,6 +102,8 @@ export default function Form() {
                 type="text"
                 name="titulo"
                 id="titulo"
+                autoComplete="off"
+                autoCorrect="off"
                 maxLength={200}
                 value={form.titulo}
                 onChange={handleChange}
@@ -97,6 +120,8 @@ export default function Form() {
                 type="text"
                 name="subtitulo"
                 id="subtitulo"
+                autoComplete="off"
+                autoCorrect="off"
                 maxLength={255}
                 value={form.subtitulo}
                 onChange={handleChange}
@@ -111,7 +136,7 @@ export default function Form() {
           >
             <label
               htmlFor="imagen"
-              className="min-w-full min-h-full flex flex-col justify-center items-center"
+              className="min-w-full min-h-full flex flex-col justify-center items-center hover:cursor-pointer"
             >
               {preview ? (
                 <img
@@ -147,7 +172,10 @@ export default function Form() {
           {/* SELECT ESTADOS */}
           <PillNav
             defaultValue="borrador"
-            onValueChange={(val) => console.log("Seleccionado:", val)}
+            onValueChange={(val) => {
+              console.log("Seleccionado:", val);
+              setForm((prev) => ({ ...prev, estado: val }));
+            }}
           >
             <PillNav.Item value="borrador">Borrador</PillNav.Item>
             <PillNav.Item value="revision">Revisión</PillNav.Item>
@@ -164,14 +192,31 @@ export default function Form() {
               type="submit"
               disabled={isPreparado}
               className="
-                w-full text-xl font-bold px-8 py-2 
+                w-full text-xl font-bold py-2 
                 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {form.estado === "borrador" || form.estado === "revision"
-                ? "Guardar"
-                : form.estado === "publicar"
-                  ? "Publicar"
-                  : "Archivar"}
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span
+                  key={labelActual}
+                  initial={{ y: -25, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: 25, opacity: 0 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 500,
+                    damping: 35,
+                    mass: 0.8,
+                  }}
+                  className="inline-block"
+                >
+                  {labelActual}
+                  {/*{form.estado === "borrador" || form.estado === "revision"
+                    ? "Guardar"
+                    : form.estado === "publicar"
+                      ? "Publicar"
+                      : "Archivar"}*/}
+                </motion.span>
+              </AnimatePresence>
             </button>
           </Squircle>
         </div>
@@ -186,6 +231,8 @@ export default function Form() {
               <textarea
                 name="cuerpo"
                 id="cuerpo"
+                autoComplete="off"
+                autoCorrect="off"
                 value={form.cuerpo}
                 onChange={handleChange}
                 className="resize-none size-full outline-none"
@@ -200,6 +247,8 @@ export default function Form() {
               <textarea
                 name="resumen"
                 id="resumen"
+                autoComplete="off"
+                autoCorrect="off"
                 rows={2}
                 value={form.resumen}
                 onChange={handleChange}

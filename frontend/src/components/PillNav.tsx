@@ -103,7 +103,7 @@ function PillNavItem({
         onClick?.();
       }}
       onMouseEnter={() => setHoveredValue(value)}
-      className={`relative px-4 py-2 text-sm font-medium transition-colors focus:outline-none ${
+      className={`relative px-10 py-2 text-sm font-medium transition-colors focus:outline-none ${
         isSelected ? "text-(--shade-800)" : "text-(--shade-800)"
       } ${className}`}
     >

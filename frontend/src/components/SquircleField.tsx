@@ -12,7 +12,7 @@ export function SquircleField({
   children,
   radius = 24,
   className = "w-full",
-  innerClassName = "px-6 py-2 bg-(--gray-300)",
+  innerClassName = "px-6 py-2 bg-white",
 }: SquircleFieldProps) {
   return (
     <Squircle
