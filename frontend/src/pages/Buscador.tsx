@@ -1,12 +1,35 @@
 import { useEffect, useState } from "react";
-import { type Articulo, type ArticuloPreview } from "../modelos/Articulo";
+import { type Articulo } from "../modelos/Articulo";
 import { obtenerTodosArticulos } from "../api/articles";
-import { MorphGooey, SvgMorph } from "../components/ui/SvgMorph";
+// import { MorphGooey, SvgMorph } from "../components/ui/SvgMorph";
 import { ComponentMorph } from "../components/ui/ComponentMorph";
 import { Squircle } from "@squircle-js/react";
 import { formatearFechaArticulo } from "../utils/formatearFecha";
+import {
+  Home,
+  Menu,
+  PlusShape,
+  Settings,
+  X,
+  Search,
+} from "../assets/svg/Icons";
+import { Link } from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+const estadosEstilo = {
+  borrador: "bg-(--gray-600) border-(--shade-900) text-(--shade-900)",
+  revision: "bg-(--gray-600) border-(--shade-900) text-(--shade-900)",
+  publicar: "bg-(--accent-color) border-(--secondary-color) text-(--shade-900)",
+  archivar:
+    "bg-(--secondary-color) border-(--accent-color) text-(--shade-color)",
+};
+
+const list = [
+  { icon: <Home />, content: "Home", ruta: "buscar" },
+  { icon: <PlusShape />, content: "Crear", ruta: "" },
+  // { icon: <Settings />, content: "Perfil", ruta: "perfil" },
+];
 
 export default function Buscador() {
   const [listaArticulos, setListaArticulos] = useState<Articulo[]>([]);
@@ -21,13 +44,15 @@ export default function Buscador() {
 
   return (
     <div className="relative">
-      <h1>Buscador</h1>
+      <div className="absolute top-14 left-14">
+        <SideBar />
+      </div>
 
-      <div className="flex flex-col justify-baseline items-start gap-10 px-50 py-20">
+      <div className="flex flex-col justify-baseline items-center gap-10 py-20">
         {listaArticulos.map((a) => (
           <div
             key={a.id}
-            className="flex flex-row justify-baseline items-start gap-4"
+            className="w-[50dvw] flex flex-row justify-baseline items-start px-20 gap-4"
           >
             <Squircle
               cornerRadius={18}
@@ -44,47 +69,145 @@ export default function Buscador() {
                 />
               )}
             </Squircle>
-            <div className="flex flex-col justify-baseline items-start gap-1">
-              <h3 className="text-lg font-bold">{a.titulo}</h3>
-              <p>{a.resumen}</p>
-              <p className="text-sm">{a.estado}</p>
+            <div className="w-full flex flex-row justify-between items-start">
+              <div className="flex flex-col justify-baseline items-start gap-1">
+                <h3 className="text-lg font-bold">{a.titulo}</h3>
+                <p>{a.resumen}</p>
+              </div>
+              <div className="flex flex-row items-center justify-end gap-5">
+                <Squircle cornerRadius={18} cornerSmoothing={1}>
+                  <p
+                    id="mono"
+                    className={`px-2 py-1 text-xs tracking-tight border-none inset-shadow-sm inset-shadow-white/60
+                    ${estadosEstilo[a.estado]}
+                    `}
+                  >
+                    {a.estado}
+                  </p>
+                </Squircle>
+
+                <time dateTime={a.created_at} id="mono" className="text-xs">
+                  {formatearFechaArticulo(a.created_at)}
+                </time>
+              </div>
             </div>
-            <time dateTime={a.created_at} id="mono">
-              {formatearFechaArticulo(a.created_at)}
-            </time>
           </div>
         ))}
       </div>
 
-      <div className="flex flex-col items-start gap-5 p-10">
+      <ComponentMorph
+        childrenInicial={<ChildrenInit />}
+        childrenFinal={(cerrar) => <ChildrenEnd onCerrar={cerrar} />}
+      />
+      {/*<div className="flex flex-col items-start gap-5 p-10">
         <h3>Pruebas</h3>
         <SvgMorph />
         <MorphGooey />
-        <ComponentMorph
-          childrenInicial={<ChildrenInit />}
-          childrenFinal={(cerrar) => <ChildrenEnd onCerrar={cerrar} />}
-        />
-      </div>
+      </div>*/}
     </div>
   );
 }
 
 function ChildrenInit() {
-  return <div>Abrir Tarjeta</div>;
+  return (
+    <div>
+      <Menu />
+    </div>
+  );
 }
 
 function ChildrenEnd({ onCerrar }: { onCerrar: () => void }) {
   return (
     <div>
-      <p>Tarjeta abierta</p>
+      <nav>
+        <ul className="border flex flex-col  items-baseline gap-5 py-3">
+          {list.map((li, i) => (
+            <Link to={`/${li.ruta}`}>
+              <li key={i} className="flex flex-row items-center gap-3">
+                {li.icon}
+                <p>{li.content}</p>
+              </li>
+            </Link>
+          ))}
+          <Link to={"/settings"}>
+            <li className="">
+              <p>Ajustes</p>
+              <Settings />
+            </li>
+          </Link>
+        </ul>
+      </nav>
       <button
         onClick={(e) => {
           e.stopPropagation();
           onCerrar();
         }}
+        className="absolute top-6 right-6 p-1"
       >
-        Cerrar
+        <div className="border border-gray-300 rounded-full">
+          <X className="w-3.5 h-3.5" />
+        </div>
       </button>
+    </div>
+  );
+}
+
+function SideBar() {
+  const [inputActive, setInputActive] = useState(false);
+  const [busqueda, setBusqueda] = useState("");
+
+  return (
+    <div className="flex flex-col items-baseline gap-4">
+      <h3 className="text-2xl font-bold">Buscador</h3>
+
+      <div>
+        <Squircle
+          cornerRadius={16}
+          cornerSmoothing={1}
+          className="flex flex-row justify-between items-center gap-2 px-3 py-2 bg-(--gray-600) rounded-full"
+        >
+          <label htmlFor="search">
+            <Search size={18} />
+          </label>
+          <input
+            type="search"
+            name="search"
+            id="search"
+            autoComplete="off"
+            onFocus={() => setInputActive(true)}
+            onBlur={() => setInputActive(false)}
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+            className="px-0 text-sm focus:outline-none"
+          />
+          {/* onFocus: evento que se dispara si el usuario hace click dentro del input / llega a él mediante tabs */}
+          {/* onBlur: evento que se dispara si el usuario hace click fuera el input / sale de él */}
+          <div className="flex justify-end text-xs w-8 mr-2">
+            {inputActive ? (
+              <AnimatePresence>
+                <motion.button
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0, opacity: 0 }}
+                  onClick={() => setBusqueda("")}
+                >
+                  <X size={14} />
+                </motion.button>
+              </AnimatePresence>
+            ) : (
+              <AnimatePresence>
+                <motion.div
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0, opacity: 0 }}
+                >
+                  <p className="opacity-60">Ctrl K</p>
+                </motion.div>
+              </AnimatePresence>
+            )}
+          </div>
+        </Squircle>
+      </div>
     </div>
   );
 }

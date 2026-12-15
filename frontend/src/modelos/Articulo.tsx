@@ -1,4 +1,4 @@
-type Estado = "borrador" | "revision" | "publicar" | "archivar";
+export type Estado = "borrador" | "revision" | "publicar" | "archivar";
 
 export interface ArticuloPreview {
   id: number;

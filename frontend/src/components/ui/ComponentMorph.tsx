@@ -14,10 +14,10 @@ interface ComponentMorphProps {
 }
 
 export function ComponentMorph({
-  anchoInicial = 320,
-  altoInicial = 230,
-  anchoFinal = 170,
-  altoFinal = 48,
+  anchoFinal = 260,
+  altoFinal = 210,
+  anchoInicial = 50,
+  altoInicial = 48,
   borderInicial = 20,
   borderFinal = 22,
   childrenInicial,
@@ -26,13 +26,13 @@ export function ComponentMorph({
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
   return (
-    <div className={`fixed bottom-14 left-1/2 -translate-x-1/2 `}>
+    <div className={`fixed bottom-14 left-14 `}>
       <motion.div
         onPointerDown={() => !isOpen && setIsOpen(true)}
         initial={false}
         animate={{
-          width: isOpen ? anchoInicial : anchoFinal,
-          height: isOpen ? altoInicial : altoFinal,
+          width: isOpen ? anchoFinal : anchoInicial,
+          height: isOpen ? altoFinal : altoInicial,
           borderRadius: isOpen ? borderFinal : borderInicial,
         }}
         transition={{
@@ -43,7 +43,7 @@ export function ComponentMorph({
           willChange: "width, height",
           cursor: isOpen ? "default" : "pointer",
         }}
-        className="bg-(--shade-900) text-(--gray-300) shadow-xl inset-shadow-sm inset-shadow-white/60 overflow-hidden"
+        className="bg-(--shade-900) text-(--gray-300) shadow-xl inset-shadow-sm inset-shadow-white/50 overflow-hidden"
       >
         <div className="p-3">
           <AnimatePresence mode="popLayout" initial={false}>

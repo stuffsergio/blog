@@ -6,15 +6,19 @@
 }
 @font-face {
   font-family: "HovesMedium";
-  src: url("../fonts/TT\ Hoves\ Pro\ Trial\ Medium.woff2") format("woof2");
+  src: url("../fonts/TT\ Hoves\ Pro\ Trial\ Medium.woff2") format("woff2");
 }
 @font-face {
   font-family: "HovesBold";
-  src: url("../fonts/TT\ Hoves\ Pro\ Trial\ Bold.woff2") format("woof2");
+  src: url("../fonts/TT\ Hoves\ Pro\ Trial\ Bold.woff2") format("woff2");
 }
 @font-face {
   font-family: "PaperMonoLight";
-  src: url("../fonts/PaperMono-Light.woff2") format("woof2");
+  src: url("../fonts/PaperMono-Light.woff2") format("woff2");
+}
+@font-face {
+  font-family: "NudicaMono";
+  src: url("../fonts/NudicaMono.woff2") format("woff2");
 }
 
 :root {
