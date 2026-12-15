@@ -50,17 +50,19 @@ export default function Buscador() {
 
       <div className="flex-3 flex flex-col items-start gap-10 py-20">
         {listaArticulos.map((a) => (
-          <div
+          <Squircle
+            cornerRadius={30}
+            cornerSmoothing={1}
             key={a.id}
-            className="w-[50dvw] flex flex-row justify-baseline items-start px-14 gap-4"
+            className="w-[50dvw] flex flex-row justify-baseline items-start p-5 gap-4 bg-(--gray-600)"
           >
             <Squircle
               cornerRadius={18}
               cornerSmoothing={1}
-              className="w-15 h-15 shrink-0 overflow-hidden mt-2"
+              className="w-15 h-15 shrink-0 overflow-hidden"
             >
               {a.imagen == null ? (
-                <div className="size-full bg-transparent"></div>
+                <div className="size-full bg-(--shade-900)"></div>
               ) : (
                 <img
                   src={`${BACKEND_URL}/uploads/${a.imagen}`}
@@ -72,10 +74,14 @@ export default function Buscador() {
             <div className="w-full flex flex-row justify-between items-start">
               <div className="flex flex-col justify-baseline items-start gap-1">
                 <h3 className="text-lg font-bold">{a.titulo}</h3>
-                <p>{a.resumen}</p>
+                <p className="text-sm line-clamp-1">{a.resumen}</p>
               </div>
-              <div className="flex flex-row items-center justify-end gap-5">
-                <Squircle cornerRadius={18} cornerSmoothing={1}>
+              <Squircle
+                cornerRadius={14}
+                cornerSmoothing={1}
+                className="flex flex-row items-baseline justify-center gap-4 bg-(--shade-900) p-1 rounded-full"
+              >
+                <Squircle cornerRadius={10} cornerSmoothing={1}>
                   <p
                     id="mono"
                     className={`px-2 pt-1.5 pb-1 text-xs tracking-tight border-none inset-shadow-xs inset-shadow-white/60
@@ -86,12 +92,16 @@ export default function Buscador() {
                   </p>
                 </Squircle>
 
-                <time dateTime={a.created_at} id="mono" className="text-xs">
+                <time
+                  dateTime={a.created_at}
+                  id="mono"
+                  className="text-xs text-(--gray-600) pr-2"
+                >
                   {formatearFechaArticulo(a.created_at)}
                 </time>
-              </div>
+              </Squircle>
             </div>
-          </div>
+          </Squircle>
         ))}
       </div>
 
@@ -122,8 +132,8 @@ function ChildrenEnd({ onCerrar }: { onCerrar: () => void }) {
       <nav>
         <ul className="flex flex-col items-baseline gap-5 py-3">
           {list.map((li, i) => (
-            <Link to={`/${li.ruta}`}>
-              <li key={i} className="flex flex-row items-center gap-3">
+            <Link to={`/${li.ruta}`} key={i}>
+              <li className="flex flex-row items-center gap-3">
                 {li.icon}
                 <p>{li.content}</p>
               </li>
@@ -183,19 +193,22 @@ function SideBar() {
           {/* onFocus: evento que se dispara si el usuario hace click dentro del input / llega a él mediante tabs */}
           {/* onBlur: evento que se dispara si el usuario hace click fuera el input / sale de él */}
           <div className="flex justify-end text-xs w-8 mr-2">
-            {inputActive ? (
-              <AnimatePresence>
+            <AnimatePresence>
+              {inputActive && busqueda.length > 0 ? (
                 <motion.button
+                  type="button"
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0, opacity: 0 }}
-                  onClick={() => setBusqueda("")}
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    setBusqueda("");
+                    console.log("Borrando...");
+                  }}
                 >
-                  <X size={14} />
+                  <X size={10} />
                 </motion.button>
-              </AnimatePresence>
-            ) : (
-              <AnimatePresence>
+              ) : (
                 <motion.div
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
@@ -203,8 +216,8 @@ function SideBar() {
                 >
                   <p className="opacity-60">Ctrl K</p>
                 </motion.div>
-              </AnimatePresence>
-            )}
+              )}
+            </AnimatePresence>
           </div>
         </Squircle>
       </div>
