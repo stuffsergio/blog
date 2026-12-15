@@ -14,7 +14,7 @@ interface ComponentMorphProps {
 }
 
 export function ComponentMorph({
-  anchoFinal = 260,
+  anchoFinal = 200,
   altoFinal = 210,
   anchoInicial = 50,
   altoInicial = 48,

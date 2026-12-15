@@ -43,16 +43,16 @@ export default function Buscador() {
   }, []);
 
   return (
-    <div className="relative">
-      <div className="absolute top-14 left-14">
+    <div className="relative flex flex-row py-10 px-20">
+      <div className="flex-1 ">
         <SideBar />
       </div>
 
-      <div className="flex flex-col justify-baseline items-center gap-10 py-20">
+      <div className="flex-3 flex flex-col items-start gap-10 py-20">
         {listaArticulos.map((a) => (
           <div
             key={a.id}
-            className="w-[50dvw] flex flex-row justify-baseline items-start px-20 gap-4"
+            className="w-[50dvw] flex flex-row justify-baseline items-start px-14 gap-4"
           >
             <Squircle
               cornerRadius={18}
@@ -78,7 +78,7 @@ export default function Buscador() {
                 <Squircle cornerRadius={18} cornerSmoothing={1}>
                   <p
                     id="mono"
-                    className={`px-2 py-1 text-xs tracking-tight border-none inset-shadow-sm inset-shadow-white/60
+                    className={`px-2 pt-1.5 pb-1 text-xs tracking-tight border-none inset-shadow-xs inset-shadow-white/60
                     ${estadosEstilo[a.estado]}
                     `}
                   >
@@ -120,7 +120,7 @@ function ChildrenEnd({ onCerrar }: { onCerrar: () => void }) {
   return (
     <div>
       <nav>
-        <ul className="border flex flex-col  items-baseline gap-5 py-3">
+        <ul className="flex flex-col items-baseline gap-5 py-3">
           {list.map((li, i) => (
             <Link to={`/${li.ruta}`}>
               <li key={i} className="flex flex-row items-center gap-3">
@@ -130,7 +130,7 @@ function ChildrenEnd({ onCerrar }: { onCerrar: () => void }) {
             </Link>
           ))}
           <Link to={"/settings"}>
-            <li className="">
+            <li className="flex flex-row items-center gap-3">
               <p>Ajustes</p>
               <Settings />
             </li>
