@@ -43,9 +43,15 @@ export default function Buscador() {
   }, []);
 
   return (
-    <div className="relative flex flex-row py-10 px-20">
-      <div className="flex-1 ">
+    <div className="relative flex flex-row py-20 px-20">
+      <div className="flex-1 min-w-0 flex flex-col justify-between">
         <SideBar />
+
+        <ComponentMorph
+          fullWidth
+          childrenInicial={<ChildrenInit />}
+          childrenFinal={(cerrar) => <ChildrenEnd onCerrar={cerrar} />}
+        />
       </div>
 
       <div className="flex-3 flex flex-col items-start gap-10 py-20">
@@ -105,10 +111,6 @@ export default function Buscador() {
         ))}
       </div>
 
-      <ComponentMorph
-        childrenInicial={<ChildrenInit />}
-        childrenFinal={(cerrar) => <ChildrenEnd onCerrar={cerrar} />}
-      />
       {/*<div className="flex flex-col items-start gap-5 p-10">
         <h3>Pruebas</h3>
         <SvgMorph />
@@ -128,17 +130,19 @@ function ChildrenInit() {
 
 function ChildrenEnd({ onCerrar }: { onCerrar: () => void }) {
   return (
-    <div>
+    <div className="relative w-full">
       <nav>
-        <ul className="flex flex-col items-baseline gap-5 py-3">
-          {list.map((li, i) => (
-            <Link to={`/${li.ruta}`} key={i}>
-              <li className="flex flex-row items-center gap-3">
-                {li.icon}
-                <p>{li.content}</p>
-              </li>
-            </Link>
-          ))}
+        <ul className="flex flex-col justify-between items-baseline gap-10 py-3">
+          <div className="flex flex-col justify-between items-baseline gap-5 py-0">
+            {list.map((li, i) => (
+              <Link to={`/${li.ruta}`} key={i}>
+                <li className="flex flex-row items-center gap-3">
+                  {li.icon}
+                  <p>{li.content}</p>
+                </li>
+              </Link>
+            ))}
+          </div>
           <Link to={"/settings"}>
             <li className="flex flex-row items-center gap-3">
               <p>Ajustes</p>
@@ -152,11 +156,9 @@ function ChildrenEnd({ onCerrar }: { onCerrar: () => void }) {
           e.stopPropagation();
           onCerrar();
         }}
-        className="absolute top-6 right-6 p-1"
+        className="absolute top-0 right-0 p-2 rounded-full"
       >
-        <div className="border border-gray-300 rounded-full">
-          <X className="w-3.5 h-3.5" />
-        </div>
+        <X size={14} />
       </button>
     </div>
   );
@@ -170,7 +172,7 @@ function SideBar() {
     <div className="flex flex-col items-baseline gap-4">
       <h3 className="text-2xl font-bold">Buscador</h3>
 
-      <div>
+      <div className="pt-4 pl-6">
         <Squircle
           cornerRadius={16}
           cornerSmoothing={1}
@@ -185,7 +187,6 @@ function SideBar() {
             id="search"
             autoComplete="off"
             onFocus={() => setInputActive(true)}
-            onBlur={() => setInputActive(false)}
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
             className="px-0 text-sm focus:outline-none"
