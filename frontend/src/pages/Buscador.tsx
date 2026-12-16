@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { type Articulo } from "../modelos/Articulo";
 import { obtenerTodosArticulos } from "../api/articles";
 import { ComponentMorph } from "../components/ui/ComponentMorph";
@@ -17,6 +17,13 @@ const list = [
 export default function Buscador() {
   const [listaArticulos, setListaArticulos] = useState<Articulo[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+
+  // Lógica de filtrado por búsqueda
+  const [busquedaRecibida, setBusquedaRecibida] = useState<string>();
+  const manejarBusqueda = useCallback((query: string) => {
+    setBusquedaRecibida(query);
+    console.log("Busqueda recibida: ", query);
+  }, []);
 
   useEffect(() => {
     let activo = true;
@@ -46,8 +53,8 @@ export default function Buscador() {
 
   return (
     <div className="relative grid grid-cols-4 py-20 px-20">
-      <div className="cols-3 flex-1 min-w-0 flex flex-col justify-between">
-        <SideBar />
+      <div className="min-h-[70dvh] max-h-[70dvh] min-w-0 flex flex-col justify-between">
+        <SideBar onBuscar={manejarBusqueda} />
 
         <ComponentMorph
           fullWidth
@@ -56,11 +63,11 @@ export default function Buscador() {
         />
       </div>
 
-      <div className="cols-2 flex-2 flex flex-col items-baseline pl-20">
+      <div className="w-fit flex flex-col items-baseline px-20">
         <h3 className="text-2xl font-bold">Artículos</h3>
         <AsciiReveal
           loading={loading}
-          className="flex flex-col items-start gap-6 pt-7"
+          className="flex flex-col-reverse items-start gap-6 pt-7"
         >
           {loading ? (
             // SKELETONS

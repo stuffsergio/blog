@@ -11,7 +11,7 @@ interface ComponentMorphProps {
   borderFinal?: number;
   children?: ReactNode;
   childrenInicial: ReactNode;
-  childrenFinal: (cerar: () => void) => ReactNode;
+  childrenFinal: (cerrar: () => void) => ReactNode;
 }
 
 export function ComponentMorph({

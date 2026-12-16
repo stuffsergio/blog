@@ -1,15 +1,43 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Squircle } from "@squircle-js/react";
 import { Search, X } from "../assets/svg/Icons";
 import { AnimatePresence, motion } from "motion/react";
+import { useSearchParams } from "react-router-dom";
 
-export function SideBar() {
+type HijoProps = {
+  onBuscar: (busqueda: string) => void;
+};
+
+export function SideBar({ onBuscar }: HijoProps) {
   const [inputActive, setInputActive] = useState(false);
-  const [busqueda, setBusqueda] = useState("");
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const queryUrl = searchParams.get("q") ?? "";
+  const [busqueda, setBusqueda] = useState(queryUrl);
+
+  useEffect(() => {
+    onBuscar(busqueda);
+  }, [busqueda, onBuscar]);
+
+  const actualizarBusqueda = (nuevoValor: string) => {
+    setBusqueda(nuevoValor);
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (nuevoValor.trim() !== "") {
+          next.set("q", nuevoValor);
+        } else {
+          next.delete("q");
+        }
+        return next;
+      },
+      { replace: true }, // replace: true evita llenar el historial con cada letra
+    );
+  };
 
   return (
     <div className="flex flex-col items-baseline gap-4">
-      <h3 className="text-2xl font-bold">Buscador</h3>
+      <h3 className="text-base md:text-xl lg:text-2xl font-bold">Buscador</h3>
 
       <div className="pt-4 pl-6">
         <Squircle
@@ -28,8 +56,8 @@ export function SideBar() {
             autoComplete="off"
             onFocus={() => setInputActive(true)}
             value={busqueda}
-            onChange={(e) => setBusqueda(e.target.value)}
-            className="px-0 text-sm focus:outline-none"
+            onChange={(e) => actualizarBusqueda(e.target.value)}
+            className="px-0 md:text-sm lg:text-base focus:outline-none"
           />
 
           <div className="flex justify-end text-xs w-8 mr-2">
@@ -42,7 +70,7 @@ export function SideBar() {
                   exit={{ scale: 0, opacity: 0 }}
                   onMouseDown={(e) => {
                     e.preventDefault();
-                    setBusqueda("");
+                    actualizarBusqueda(""); // Ahora también limpia URL y padre
                     console.log("Borrando...");
                   }}
                 >
