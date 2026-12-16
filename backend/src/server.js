@@ -9,7 +9,7 @@ async function testConnection() {
     const [rows] = await pool.query("select 1 + 1 as result");
 
     console.log("1 + 1 = " + rows[0].result);
-    console.log("# NOTA: Me he quedado por la parte del morphing navbar");
+    console.log("# NOTA: Acabo de terminar page transitions & qué toca");
   } catch (err) {
     console.error("Ha habido un error en la conexión con la base de datos");
     // console.log(err);
