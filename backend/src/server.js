@@ -9,7 +9,9 @@ async function testConnection() {
     const [rows] = await pool.query("select 1 + 1 as result");
 
     console.log("1 + 1 = " + rows[0].result);
-    console.log("# NOTA: Acabo de terminar page transitions & qué toca");
+    console.log(
+      "# NOTA: diseño realizado /buscar & por hacer: hacer funcionar buscador por params",
+    );
   } catch (err) {
     console.error("Ha habido un error en la conexión con la base de datos");
     // console.log(err);
