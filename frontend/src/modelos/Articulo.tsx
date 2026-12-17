@@ -5,7 +5,7 @@ export interface ArticuloPreview {
   titulo: string;
   resumen: string;
   estado: Estado;
-  created_at: string;
+  created_at: string | undefined;
 }
 
 export interface Articulo {

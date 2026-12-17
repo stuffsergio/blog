@@ -6,8 +6,8 @@ interface Identifiable {
 
 export interface Sugerido {
   id: number;
-  fecha: string;
   titulo: string;
+  created_at: string;
   tiempoLectura: number;
 }
 

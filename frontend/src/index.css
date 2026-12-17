@@ -20,6 +20,14 @@
   font-family: "NudicaMono";
   src: url("../fonts/NudicaMono.woff2") format("woff2");
 }
+@font-face {
+  font-family: "HomeVideoMono";
+  src: url("../fonts/home-video.regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "VCSMono";
+  src: url("../fonts/VCR_OSD_MONO_1.001.woff2") format("woff2");
+}
 
 :root {
   --accent-color: #ffda7d;
@@ -41,10 +49,20 @@ body {
   /*background-color: var(--gray-300);*/
   background-color: white;
   color: var(--shade-800);
+  -webkit-font-smoothing: antialiased;
 }
 
 #mono {
-  font-family: "PaperMonoLight", sans-serif;
+  font-family: "NudicaMono", sans-serif;
+  letter-spacing: -0.05em;
+}
+
+#home-video-mono {
+  font-family: "HomeVideoMono", sans-serif;
+}
+
+#vcs-mono {
+  font-family: "VCSMono", sans-serif;
 }
 
 /* Chrome, Safari, Edge y Opera */

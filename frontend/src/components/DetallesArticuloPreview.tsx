@@ -51,7 +51,7 @@ export function DetallesArticuloPreview({ a }: { a: Articulo }) {
           <Squircle cornerRadius={10} cornerSmoothing={1}>
             <p
               id="mono"
-              className={`px-2 pt-1.5 pb-1 text-xs tracking-tight border-none inset-shadow-xs inset-shadow-white/60
+              className={`px-2 pt-1.5 pb-1 text-xs border-none inset-shadow-xs inset-shadow-white/60
                           ${estadosEstilo[a.estado]}
                         `}
             >

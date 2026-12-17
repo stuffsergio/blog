@@ -1,10 +1,12 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import type { Articulo } from "../modelos/Articulo";
 import type { Sugerido } from "../utils/CacheLogic";
 import { useEffect, useState } from "react";
 import { obtenerArticuloPorId } from "../api/articles";
 import { useRecentCache } from "../utils/CacheLogic";
-import { Esqueleto } from "../components/ui/Esqueleto";
+import EsqueletoDetalles from "../components/ui/EsqueletoDetalles";
+import { formatearFechaArticulo, RelojActual } from "../utils/formatearFecha";
+import { Redo, Clock } from "../assets/svg/Icons";
 
 export default function Detalles() {
   const { id } = useParams<{ id: string | undefined }>();
@@ -39,34 +41,67 @@ export default function Detalles() {
   }, []);
 
   return (
-    <div className="h-screen">
-      {/* parte superior */}
-      <div></div>
-      {loading ? (
-        <Esqueleto i={3} />
-      ) : (
-        <div>
-          {/* parte del título + índice */}
-          <div>
-            <h1>{articulo?.titulo}</h1>
-            <h4>{articulo?.subtitulo}</h4>
+    <div className="min-h-screen mx-auto w-[90dvw] sm:w-[75dvw] md:w-[65dvw] lg:w-[55dvw] flex flex-col justify-between gap-10 px-5 py-10">
+      <div className="flex flex-col gap-10">
+        {/* parte superior */}
+        <div id="mono" className="flex flex-col gap-6">
+          <Link to={"/buscar"} className="flex flex-row items-center gap-2">
+            <Redo size={16} className="" />
+            <p>back</p>
+          </Link>
+          {/* cabecera: fecha + contador palabras + tiempo lectura */}
+          <div
+            id="mono"
+            className="flex flex-row justify-between items-center text-sm text-(--shade-300)/70"
+          >
+            <time dateTime={articulo?.created_at}>
+              {formatearFechaArticulo(articulo?.created_at)}
+            </time>
+            <div className="flex flex-row items-center gap-4">
+              <span>609 palabras</span>
+              <div className="flex flex-row items-center gap-2">
+                <Clock size={18} />
+                <span>3 min</span>
+              </div>
+            </div>
           </div>
-          {/* cuerpo */}
-          <div>
-            <p>{articulo?.cuerpo}</p>
-          </div>
+
+          {/* artículo completo */}
+          {loading ? (
+            <EsqueletoDetalles />
+          ) : (
+            <div className="flex flex-col gap-10">
+              {/* parte del título + índice */}
+              <div className="flex flex-col gap-8 text-(--shade-900)">
+                <h1 className="text-6xl font-bold">{articulo?.titulo}</h1>
+                <h4 className="text-2xl">{articulo?.subtitulo}</h4>
+              </div>
+              {/* cuerpo */}
+              <div>
+                <p className="text-(--shade-300) text-sm">{articulo?.cuerpo}</p>
+              </div>
+            </div>
+          )}
         </div>
-      )}
+      </div>
       {/* footer */}
-      <div>
+      <div className="flex flex-col gap-10">
         {/* more articles */}
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-4">
           {sugeridos.map((s: any) => (
             <DetallesSugeridos key={s.id} s={s} />
           ))}
         </div>
         {/* usuario + hora actual */}
-        <div></div>
+        <div
+          id="mono"
+          className="flex flex-row justify-between items-center text-sm text-(--shade-300)/70"
+        >
+          <a href="https://github.com/stuffsergio">stuffsergio</a>
+          <div>
+            <RelojActual />
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -74,8 +109,28 @@ export default function Detalles() {
 
 function DetallesSugeridos({ s }: { s: Sugerido }) {
   return (
-    <div key={s.id}>
-      <time dateTime={s.fecha}>{s.fecha}</time>
-    </div>
+    <Link
+      to={`/detalles/${s.id}`}
+      key={s.id}
+      className="flex flex-row justify-between items-center"
+    >
+      <div className="flex flex-row items-baseline gap-40">
+        <time
+          dateTime={s.created_at}
+          id="mono"
+          className="text-(--shade-300)/60"
+        >
+          {formatearFechaArticulo(s.created_at)}
+        </time>
+        <p className="font-bold">{s.titulo}</p>
+      </div>
+      <div
+        id="mono"
+        className="flex flex-row items-center gap-2 text-(--shade-300)/60"
+      >
+        <Clock size={18} />
+        <span>3 min</span>
+      </div>
+    </Link>
   );
 }

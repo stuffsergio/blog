@@ -202,3 +202,54 @@ export function Settings({
     </svg>
   );
 }
+
+export function Redo({
+  size = 24,
+  ...props
+}: React.SVGProps<SVGSVGElement> & { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="0.833"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+      className="rotate-180"
+    >
+      <g>
+        <path d="M13.25 6.5 H6.25 A3.5 3.5 0 0 0 6.25 13.5 H9.75" />
+        <path d="M10 3.25 L13.25 6.5 L10 9.75" />
+      </g>
+    </svg>
+  );
+}
+
+export function Clock({
+  size = 24,
+  ...props
+}: React.SVGProps<SVGSVGElement> & { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="0.833"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <g>
+        <circle cx="8" cy="8" r="6" />
+        <path d="M8 4.75 L8 8 L10.5 9.5" />
+      </g>
+    </svg>
+  );
+}

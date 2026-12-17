@@ -9,6 +9,7 @@ import { ChildrenInit, ChildrenEnd } from "../components/NavContent";
 import { AsciiReveal } from "ascii-reveal";
 import { useDebounce } from "../utils/debounce";
 import { useRecentCache } from "../utils/CacheLogic";
+import { Link } from "react-router-dom";
 
 export default function Buscador() {
   const { guardarUltimos } = useRecentCache<Articulo>("recientes", 3);
@@ -78,7 +79,11 @@ export default function Buscador() {
             // SKELETONS
             Array.from({ length: 4 }, (_, i) => <Esqueleto key={i} i={i} />)
           ) : filtrados.length > 0 ? (
-            filtrados.map((a) => <DetallesArticuloPreview key={a.id} a={a} />)
+            filtrados.map((a) => (
+              <Link to={`/detalles/${a.id}`}>
+                <DetallesArticuloPreview key={a.id} a={a} />
+              </Link>
+            ))
           ) : (
             <p className="text-sm opacity-60">No hay artículos disponibles.</p>
           )}
