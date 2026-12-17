@@ -32,6 +32,24 @@ export async function obtenerTodosArticulos(
   return data as Articulo[];
 }
 
+export async function obtenerArticuloPorId(id: number, signal?: AbortSignal) {
+  const res = await fetch(`${BACKEND_URL}/api/articulos/${id}`, {
+    method: "GET",
+    headers: { ContentType: "application/json" },
+    signal,
+  });
+
+  if (!res.ok)
+    throw new Error(
+      `Error al obtener articulo ${id}: ${res.status} - ${res.statusText}`,
+    );
+
+  const data = await res.json();
+  console.log(data);
+
+  return data as Articulo;
+}
+
 export async function crearArticulo(
   info: any,
   signal?: AbortSignal,
@@ -47,7 +65,7 @@ export async function crearArticulo(
       `Error al crear un nuevo artículo: ${res.status} - ${res.statusText}`,
     );
 
-  const data: unknown = await res.json();
+  const data = await res.json();
   console.log(data);
 
   return data as Articulo;

@@ -1,39 +1,42 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { type Articulo } from "../modelos/Articulo";
 import { obtenerTodosArticulos } from "../api/articles";
 import { ComponentMorph } from "../components/ui/ComponentMorph";
 import { Esqueleto } from "../components/ui/Esqueleto";
 import { SideBar } from "../components/SideBar";
 import { DetallesArticuloPreview } from "../components/DetallesArticuloPreview";
-import { Home, Menu, PlusShape, Settings, X } from "../assets/svg/Icons";
-import { Link } from "react-router-dom";
+import { ChildrenInit, ChildrenEnd } from "../components/NavContent";
 import { AsciiReveal } from "ascii-reveal";
-
-const list = [
-  { icon: <Home />, content: "Home", ruta: "buscar" },
-  { icon: <PlusShape />, content: "Crear", ruta: "" },
-];
+import { useDebounce } from "../utils/debounce";
+import { useRecentCache } from "../utils/CacheLogic";
 
 export default function Buscador() {
+  const { guardarUltimos } = useRecentCache<Articulo>("recientes", 3);
   const [listaArticulos, setListaArticulos] = useState<Articulo[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
   // Lógica de filtrado por búsqueda
-  const [busquedaRecibida, setBusquedaRecibida] = useState<string>();
+  const [busquedaRecibida, setBusquedaRecibida] = useState<string>("");
+  const busquedaDebounced = useDebounce(busquedaRecibida, 300);
+
   const manejarBusqueda = useCallback((query: string) => {
     setBusquedaRecibida(query);
-    console.log("Busqueda recibida: ", query);
   }, []);
+
+  const filtrados = useMemo(() => {
+    return listaArticulos.filter((a) =>
+      a.titulo.toLowerCase().includes(busquedaDebounced.toLowerCase()),
+    );
+  }, [listaArticulos, busquedaDebounced]);
 
   useEffect(() => {
     let activo = true;
-
     const cargarDatos = async () => {
       try {
         const data: Articulo[] = await obtenerTodosArticulos();
-
-        if (activo) {
+        if (activo && data) {
           setListaArticulos(data ?? []);
+          guardarUltimos(data);
         }
       } catch (error) {
         console.error("Error cargando los artículos:", error);
@@ -43,18 +46,20 @@ export default function Buscador() {
         }
       }
     };
-
     cargarDatos();
 
     return () => {
       activo = false;
     };
-  }, []);
+  }, [guardarUltimos]);
 
   return (
     <div className="relative grid grid-cols-4 py-20 px-20">
       <div className="min-h-[70dvh] max-h-[70dvh] min-w-0 flex flex-col justify-between">
-        <SideBar onBuscar={manejarBusqueda} />
+        <SideBar
+          onBuscar={manejarBusqueda}
+          limpiar={() => setBusquedaRecibida("")}
+        />
 
         <ComponentMorph
           fullWidth
@@ -72,69 +77,13 @@ export default function Buscador() {
           {loading ? (
             // SKELETONS
             Array.from({ length: 4 }, (_, i) => <Esqueleto key={i} i={i} />)
-          ) : listaArticulos.length > 0 ? (
-            // ARTÍCULOS REALES
-            listaArticulos.map((a, i) => (
-              <DetallesArticuloPreview key={i} a={a} />
-            ))
+          ) : filtrados.length > 0 ? (
+            filtrados.map((a) => <DetallesArticuloPreview key={a.id} a={a} />)
           ) : (
             <p className="text-sm opacity-60">No hay artículos disponibles.</p>
           )}
         </AsciiReveal>
       </div>
-
-      {/*
-      <div className="flex flex-col items-start gap-5 p-10">
-        <h3>Pruebas</h3>
-        <SvgMorph />
-        <MorphGooey />
-      </div>
-      */}
-    </div>
-  );
-}
-
-function ChildrenInit() {
-  return (
-    <div>
-      <Menu />
-    </div>
-  );
-}
-
-function ChildrenEnd({ onCerrar }: { onCerrar: () => void }) {
-  return (
-    <div className="relative w-full">
-      <nav>
-        <ul className="flex flex-col justify-between items-baseline gap-10 py-3">
-          <div className="flex flex-col justify-between items-baseline gap-5 py-0">
-            {list.map((li, i) => (
-              <Link to={`/${li.ruta}`} key={i}>
-                <li className="flex flex-row items-center gap-3">
-                  {li.icon}
-                  <p>{li.content}</p>
-                </li>
-              </Link>
-            ))}
-          </div>
-          <Link to={"/settings"}>
-            <li className="flex flex-row items-center gap-3">
-              <p>Ajustes</p>
-              <Settings />
-            </li>
-          </Link>
-        </ul>
-      </nav>
-
-      <button
-        onClick={(e) => {
-          e.stopPropagation();
-          onCerrar();
-        }}
-        className="absolute top-0 right-0 p-2 rounded-full"
-      >
-        <X size={14} />
-      </button>
     </div>
   );
 }

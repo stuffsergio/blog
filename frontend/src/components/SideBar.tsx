@@ -6,9 +6,10 @@ import { useSearchParams } from "react-router-dom";
 
 type HijoProps = {
   onBuscar: (busqueda: string) => void;
+  limpiar: () => void;
 };
 
-export function SideBar({ onBuscar }: HijoProps) {
+export function SideBar({ onBuscar, limpiar }: HijoProps) {
   const [inputActive, setInputActive] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -71,6 +72,7 @@ export function SideBar({ onBuscar }: HijoProps) {
                   onMouseDown={(e) => {
                     e.preventDefault();
                     actualizarBusqueda(""); // Ahora también limpia URL y padre
+                    limpiar();
                     console.log("Borrando...");
                   }}
                 >

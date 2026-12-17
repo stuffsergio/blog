@@ -73,7 +73,7 @@ export function ComponentMorph({
   ]);
 
   return (
-    <div className={`w-[70%]`}>
+    <div className={`w-[80%]`}>
       {/* en las className de arriba ☝ - es donde se regular el ancho del elemento */}
       {/* Guía invisible que mide el ancho de la columna sin verse afectada por la animación */}
       <div ref={wrapperRef} className="w-full h-0 pointer-events-none" />
