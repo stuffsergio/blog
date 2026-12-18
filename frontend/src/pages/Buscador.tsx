@@ -56,7 +56,7 @@ export default function Buscador() {
 
   return (
     <div className="relative grid grid-cols-4 py-20 px-20">
-      <div className="min-h-[70dvh] max-h-[70dvh] min-w-0 flex flex-col justify-between">
+      <div className="max-h-[80dvh] min-w-0 flex flex-col justify-between">
         <SideBar
           onBuscar={manejarBusqueda}
           limpiar={() => setBusquedaRecibida("")}
@@ -80,7 +80,7 @@ export default function Buscador() {
             Array.from({ length: 4 }, (_, i) => <Esqueleto key={i} i={i} />)
           ) : filtrados.length > 0 ? (
             filtrados.map((a) => (
-              <Link to={`/detalles/${a.id}`}>
+              <Link to={`/detalles/${a.id}`} key={a.id}>
                 <DetallesArticuloPreview key={a.id} a={a} />
               </Link>
             ))

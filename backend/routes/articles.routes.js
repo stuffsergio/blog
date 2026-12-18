@@ -13,6 +13,7 @@ import {
   actualizarBlogPorResumen,
   actualizarBlogPorImagen,
   actualizarBlogPorEstado,
+  actualizarBlogPorTiempoLectura,
   eliminarBlog,
 } from "../controllers/articles.controllers.js";
 
@@ -46,6 +47,7 @@ router.put("/cuerpo/:id", actualizarBlogPorCuerpo);
 router.put("/resumen/:id", actualizarBlogPorResumen);
 router.put("/imagen/:id", actualizarBlogPorImagen);
 router.put("/estado/:id", actualizarBlogPorEstado);
+router.put("/tiempoLectura/:id", actualizarBlogPorTiempoLectura);
 
 // delete
 router.delete("/:id", eliminarBlog);

@@ -45,7 +45,7 @@ export default function Detalles() {
       <div className="flex flex-col gap-10">
         {/* parte superior */}
         <div id="mono" className="flex flex-col gap-6">
-          <Link to={"/buscar"} className="flex flex-row items-center gap-2">
+          <Link to={"/"} className="flex flex-row items-center gap-2">
             <Redo size={16} className="" />
             <p>back</p>
           </Link>

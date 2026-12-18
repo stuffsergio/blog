@@ -26,7 +26,7 @@ export default function NavBar() {
                 <div className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></div>
               </button>
               <button>
-                <Link to={"/buscar"}>Buscar</Link>
+                <Link to={"/"}>Buscar</Link>
               </button>
             </ul>
           </motion.div>

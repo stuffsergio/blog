@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Menu, PlusShape, Settings, Home, X } from "../assets/svg/Icons";
+import { Squircle } from "@squircle-js/react";
 
 export function ChildrenInit() {
   return (
@@ -10,31 +11,35 @@ export function ChildrenInit() {
 }
 
 const list = [
-  { icon: <Home />, content: "Home", ruta: "buscar" },
-  { icon: <PlusShape />, content: "Crear", ruta: "" },
+  { icon: <Home size={18} />, content: "Home", ruta: "" },
+  { icon: <PlusShape size={18} />, content: "Crear", ruta: "crear" },
+  { icon: <Settings size={18} />, content: "Ajustes", ruta: "settings" },
 ];
 
 export function ChildrenEnd({ onCerrar }: { onCerrar: () => void }) {
   return (
-    <div className="relative w-full">
+    <div className="relative p-5">
       <nav>
-        <ul className="flex flex-col justify-between items-baseline gap-10 py-3">
-          <div className="flex flex-col justify-between items-baseline gap-5 py-0">
-            {list.map((li, i) => (
-              <Link to={`/${li.ruta}`} key={i}>
-                <li className="flex flex-row items-center gap-3">
-                  {li.icon}
-                  <p>{li.content}</p>
-                </li>
-              </Link>
-            ))}
-          </div>
-          <Link to={"/settings"}>
-            <li className="flex flex-row items-center gap-3">
-              <p>Ajustes</p>
-              <Settings />
+        <ul className="grid grid-cols-2 gap-5">
+          {list.map((li, i) => (
+            <li key={i}>
+              <Squircle
+                cornerRadius={18}
+                cornerSmoothing={1}
+                className="w-full aspect-square bg-(--gray-600)/60"
+              >
+                <Link
+                  to={`/${li.ruta}`}
+                  key={i}
+                  className="w-full h-full flex justify-center items-center"
+                >
+                  <span className="flex flex-row justify-center items-center bg-white/20 shadow-lg shadow-white rounded-full">
+                    {li.icon}
+                  </span>
+                </Link>
+              </Squircle>
             </li>
-          </Link>
+          ))}
         </ul>
       </nav>
 
@@ -43,7 +48,7 @@ export function ChildrenEnd({ onCerrar }: { onCerrar: () => void }) {
           e.stopPropagation();
           onCerrar();
         }}
-        className="absolute top-0 right-0 p-2 rounded-full"
+        className="absolute -top-1 -right-1 p-2 rounded-full"
       >
         <X size={14} />
       </button>

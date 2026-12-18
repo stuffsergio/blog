@@ -40,7 +40,16 @@ export function DetallesArticuloPreview({ a }: { a: Articulo }) {
       <div className="w-full flex flex-row justify-between items-start">
         <div className="flex flex-col justify-baseline items-start gap-1">
           <h3 className="text-lg font-bold">{a.titulo}</h3>
-          <p className="text-sm line-clamp-1">{a.resumen}</p>
+          <div className="flex flex-row justify-between items-center">
+            <p className="text-sm line-clamp-1">{a.resumen}</p>
+            <time
+              dateTime={a.created_at}
+              id="mono"
+              className="text-xs text-(--gray-600) pr-2"
+            >
+              {formatearFechaArticulo(a.created_at)}
+            </time>
+          </div>
         </div>
 
         <Squircle
@@ -58,14 +67,7 @@ export function DetallesArticuloPreview({ a }: { a: Articulo }) {
               {a.estado}
             </p>
           </Squircle>
-
-          <time
-            dateTime={a.created_at}
-            id="mono"
-            className="text-xs text-(--gray-600) pr-2"
-          >
-            {formatearFechaArticulo(a.created_at)}
-          </time>
+          <p className="text-white text-xs pr-2">{a.tiempo_lectura} min</p>
         </Squircle>
       </div>
     </Squircle>

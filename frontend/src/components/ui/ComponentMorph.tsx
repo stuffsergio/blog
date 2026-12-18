@@ -42,25 +42,42 @@ export function ComponentMorph({
   useEffect(() => {
     const calcular = () => {
       const rectWrapper = wrapperRef.current?.getBoundingClientRect();
-      const rectInit = initMeasureRef.current?.getBoundingClientRect();
-      const rectEnd = endMeasureRef.current?.getBoundingClientRect();
 
-      // 24px equivale al p-3 (12px * 2) del contenedor exterior
-      const wInit = anchoInicial ?? Math.ceil((rectInit?.width ?? 26) + 24);
-      const hInit = altoInicial ?? Math.ceil((rectInit?.height ?? 24) + 24);
+      if (!rectWrapper || !initMeasureRef.current || !endMeasureRef.current) {
+        return;
+      }
 
-      // Si fullWidth es true, toma el 100% del ancho de su contenedor padre real
+      // Medidas del estado inicial
+      const rectInit = initMeasureRef.current.getBoundingClientRect();
+
+      const wInit = anchoInicial ?? Math.ceil(rectInit.width + 24);
+      const hInit = altoInicial ?? Math.ceil(rectInit.height + 24);
+
+      // Ancho final del contenedor
       const wEnd = fullWidth
-        ? Math.floor(rectWrapper?.width ?? 200)
-        : (anchoFinal ?? Math.ceil((rectEnd?.width ?? 176) + 24));
+        ? Math.floor(rectWrapper.width)
+        : (anchoFinal ?? Math.ceil(endMeasureRef.current.scrollWidth + 24));
 
-      const hEnd = altoFinal ?? Math.ceil((rectEnd?.height ?? 186) + 24);
+      // El contenido interior tiene 12px de padding a cada lado
+      const contentWidth = Math.max(0, wEnd - 24);
+
+      // Damos al medidor el mismo ancho que tendrá el contenido real
+      endMeasureRef.current.style.width = `${contentWidth}px`;
+
+      // Medimos la altura real del contenido
+      const hContent = endMeasureRef.current.scrollHeight;
+
+      const hEnd = altoFinal ?? Math.ceil(hContent + 24);
 
       setMedidas({ wInit, hInit, wEnd, hEnd });
     };
+
     calcular();
+
     const observer = new ResizeObserver(calcular);
+
     if (wrapperRef.current) observer.observe(wrapperRef.current);
+    if (endMeasureRef.current) observer.observe(endMeasureRef.current);
 
     return () => observer.disconnect();
   }, [
@@ -73,7 +90,7 @@ export function ComponentMorph({
   ]);
 
   return (
-    <div className={`w-[80%]`}>
+    <div className={`pl-6`}>
       {/* en las className de arriba ☝ - es donde se regular el ancho del elemento */}
       {/* Guía invisible que mide el ancho de la columna sin verse afectada por la animación */}
       <div ref={wrapperRef} className="w-full h-0 pointer-events-none" />
@@ -88,11 +105,12 @@ export function ComponentMorph({
         >
           {childrenInicial}
         </div>
-        <div ref={endMeasureRef} className="w-fit h-fit p-3">
+        <div ref={endMeasureRef} className="w-full h-full p-3">
           {childrenFinal(() => {})}
         </div>
       </div>
 
+      {/* empieza aquí */}
       <motion.div
         onPointerDown={() => !isOpen && setIsOpen(true)}
         initial={false}
@@ -111,7 +129,7 @@ export function ComponentMorph({
         }}
         className="bg-(--shade-900) text-(--gray-300) shadow-xl inset-shadow-sm inset-shadow-white/50 overflow-hidden"
       >
-        <div className="p-3">
+        <div className="">
           <AnimatePresence mode="popLayout" initial={false}>
             {!isOpen ? (
               <motion.div
@@ -120,7 +138,7 @@ export function ComponentMorph({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.12 }}
-                className="flex items-center justify-center"
+                className="flex items-center justify-center p-3"
               >
                 {" "}
                 {childrenInicial}
@@ -132,7 +150,7 @@ export function ComponentMorph({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 4 }}
                 transition={{ duration: 0.15 }}
-                className="p-3"
+                className="p-4"
               >
                 {childrenFinal(() => setIsOpen(false))}
               </motion.div>

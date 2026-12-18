@@ -8,7 +8,7 @@ export function Home({
       height={size}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 16 16"
-      fill="none"
+      fill="currentColor"
       stroke="currentColor"
       strokeWidth="0.833"
       strokeLinecap="round"
@@ -164,7 +164,7 @@ export function PlusShape({
       height={size}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 16 16"
-      fill="none"
+      fill="currentColor"
       stroke="currentColor"
       strokeWidth="0.833"
       strokeLinecap="round"
@@ -188,7 +188,7 @@ export function Settings({
       height={size}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 16 16"
-      fill="none"
+      fill="currentColor"
       stroke="currentColor"
       strokeWidth="0.833"
       strokeLinecap="round"

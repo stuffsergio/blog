@@ -5,6 +5,7 @@ export interface ArticuloPreview {
   titulo: string;
   resumen: string;
   estado: Estado;
+  tiempo_lectura: number;
   created_at: string | undefined;
 }
 
@@ -16,5 +17,6 @@ export interface Articulo {
   resumen: string;
   imagen: File;
   estado: Estado;
+  tiempo_lectura: number;
   created_at: string;
 }

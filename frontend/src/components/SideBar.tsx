@@ -44,7 +44,7 @@ export function SideBar({ onBuscar, limpiar }: HijoProps) {
         <Squircle
           cornerRadius={16}
           cornerSmoothing={1}
-          className="flex flex-row justify-between items-center gap-2 px-3 py-2 bg-(--gray-600) rounded-full"
+          className="flex flex-row justify-between items-center gap-2 px-3 py-2 bg-(--gray-600)"
         >
           <label htmlFor="search">
             <Search size={18} />

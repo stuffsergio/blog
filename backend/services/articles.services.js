@@ -40,13 +40,14 @@ export async function createBlog({
   resume,
   image,
   status,
+  tiempoLectura,
 }) {
   const [rows] = await pool.query(
     `
-      insert into articulo (titulo, subtitulo, cuerpo, resumen, imagen, estado)
-      values (?, ?, ?, ?, ?, ?)
+      insert into articulo (titulo, subtitulo, cuerpo, resumen, imagen, estado, tiempo_lectura)
+      values (?, ?, ?, ?, ?, ?, ?)
     `,
-    [title, subtitle, body, resume, image, status],
+    [title, subtitle, body, resume, image, status, tiempoLectura],
   );
 
   return rows;
@@ -55,15 +56,15 @@ export async function createBlog({
 // ACTUALIZAR DATOS
 export async function updateBlog(
   id,
-  { title, subtitle, body, resume, image, status },
+  { title, subtitle, body, resume, image, status, tiempoLectura },
 ) {
   const [rows] = await pool.query(
     `
       update articulo
-      set titulo = ?, subtitulo = ?, cuerpo = ?, resumen = ?, imagen = ?, estado = ?
+      set titulo = ?, subtitulo = ?, cuerpo = ?, resumen = ?, imagen = ?, estado = ?, tiempo_lectura = ?
       where id = ?
     `,
-    [title, subtitle, body, resume, image, status, id],
+    [title, subtitle, body, resume, image, status, tiempoLectura, id],
   );
 
   return rows;
@@ -142,6 +143,19 @@ export async function updateStatus(id, { status }) {
       where id = ?
     `,
     [status, id],
+  );
+
+  return rows;
+}
+
+export async function updateTiempoLectura(id, { tiempoLectura }) {
+  const [rows] = pool.query(
+    `
+      update articulo
+      set tiempo_lectura = ?
+      where id = ?
+    `,
+    [tiempoLectura, id],
   );
 
   return rows;

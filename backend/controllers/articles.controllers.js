@@ -10,6 +10,7 @@ import {
   updateResume,
   updateImage,
   updateStatus,
+  updateTiempoLectura,
   deleteBlog,
 } from "../services/articles.services.js";
 import { AppError } from "../errors/AppError.js";
@@ -64,7 +65,7 @@ export async function obtenerBlogPorTitulo(req, res, next) {
 
 export async function crearBlog(req, res, next) {
   try {
-    const { title, subtitle, body, resume, status } = req.body;
+    const { title, subtitle, body, resume, status, tiempoLectura } = req.body;
     const image = req.file ? req.file.filename : null;
 
     const blog = await createBlog({
@@ -74,6 +75,7 @@ export async function crearBlog(req, res, next) {
       resume,
       image,
       status,
+      tiempoLectura,
     });
 
     return res.status(200).json(blog);
@@ -86,7 +88,8 @@ export async function crearBlog(req, res, next) {
 export async function actualizarBlog(req, res, next) {
   try {
     const id = req.params.id;
-    const { title, subtitle, body, resume, image, status } = req.body;
+    const { title, subtitle, body, resume, image, status, tiempoLectura } =
+      req.body;
 
     const blogEncontrado = await getBlogById(id);
 
@@ -100,6 +103,7 @@ export async function actualizarBlog(req, res, next) {
       resume,
       image,
       status,
+      tiempoLectura,
     });
 
     return res.status(200).json(blog);
@@ -117,7 +121,7 @@ export async function actualizarBlogPorTitulo(req, res, next) {
     const blogEncontrado = await getBlogById(id);
 
     if (blogEncontrado.length != 0)
-      throw new AppError("No existe un blog con ese titulo", 404);
+      throw new AppError("No existe un blog con ese id", 404);
 
     const blog = await updateTitle(id, { title });
 
@@ -136,7 +140,7 @@ export async function actualizarBlogPorSubtitulo(req, res, next) {
     const blogEncontrado = await getBlogById(id);
 
     if (blogEncontrado.length != 0)
-      throw new AppError("No existe un blog con ese subtitutlo", 404);
+      throw new AppError("No existe un blog con ese id", 404);
 
     const blog = await updateSubtitle(id, { subtitle });
 
@@ -155,7 +159,7 @@ export async function actualizarBlogPorCuerpo(req, res, next) {
     const blogEncontrado = await getBlogById(id);
 
     if (blogEncontrado.length != 0)
-      throw new AppError("No existe un blog con ese body", 404);
+      throw new AppError("No existe un blog con ese id", 404);
 
     const blog = await updateBody(id, { body });
 
@@ -174,7 +178,7 @@ export async function actualizarBlogPorResumen(req, res, next) {
     const blogEncontrado = await getBlogById(id);
 
     if (blogEncontrado.length != 0)
-      throw new AppError("No existe un blog con ese resumen", 404);
+      throw new AppError("No existe un blog con ese id", 404);
 
     const blog = await updateResume(id, { resume });
 
@@ -193,7 +197,7 @@ export async function actualizarBlogPorImagen(req, res, next) {
     const blogEncontrado = await getBlogById(id);
 
     if (blogEncontrado.length != 0)
-      throw new AppError("No existe un blog con esa imagen", 404);
+      throw new AppError("No existe un blog con esa id", 404);
 
     const blog = await updateImage(id, { image });
 
@@ -212,9 +216,28 @@ export async function actualizarBlogPorEstado(req, res, next) {
     const blogEncontrado = await getBlogById(id);
 
     if (blogEncontrado.length != 0)
-      throw new AppError("No existe un blog con ese estado", 404);
+      throw new AppError("No existe un blog con ese id", 404);
 
     const blog = await updateStatus(id, { status });
+
+    return res.status(200).json(blog);
+  } catch (err) {
+    console.log({ error: err });
+    next(err);
+  }
+}
+
+export async function actualizarBlogPorTiempoLectura(req, res, next) {
+  try {
+    const id = req.params.id;
+    const { tiempoLectura } = req.body;
+
+    const blogEncontrado = await getBlogById(id);
+
+    if (blogEncontrado.length != 0)
+      throw new AppError("No existe un blog con ese id", 404);
+
+    const blog = await updateTiempoLectura(id, { tiempoLectura });
 
     return res.status(200).json(blog);
   } catch (err) {

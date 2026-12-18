@@ -15,7 +15,7 @@ function App() {
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
         <Route
-          index
+          path={"/crear"}
           element={
             <PageTransition>
               <Home />
@@ -23,7 +23,7 @@ function App() {
           }
         />
         <Route
-          path={"/buscar"}
+          index
           element={
             <PageTransition>
               <Buscador />

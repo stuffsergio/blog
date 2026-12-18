@@ -24,7 +24,7 @@ export async function getTagsByArticle(articuloId) {
 export async function getArticleByTag(etiquetaId) {
   const [rows] = await pool.query(
     `
-            select a.titulo, a.subtitulo, a.cuerpo, a.resumen, a.imagen, a.estado
+            select a.titulo, a.subtitulo, a.cuerpo, a.resumen, a.imagen, a.estado, a.tiempo_lectura
             from articulo a
             inner join articulo_etiqueta ae on a.id = ae.articulo_id
             where ae.etiqueta_id = ?
