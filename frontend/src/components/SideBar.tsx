@@ -58,7 +58,7 @@ export function SideBar({ onBuscar, limpiar }: HijoProps) {
             onFocus={() => setInputActive(true)}
             value={busqueda}
             onChange={(e) => actualizarBusqueda(e.target.value)}
-            className="px-0 md:text-sm lg:text-base focus:outline-none"
+            className="px-0 text-xs md:text-xs lg:text-base focus:outline-none"
           />
 
           <div className="flex justify-end text-xs w-8 mr-2">

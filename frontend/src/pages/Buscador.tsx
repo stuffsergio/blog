@@ -55,8 +55,8 @@ export default function Buscador() {
   }, [guardarUltimos]);
 
   return (
-    <div className="relative grid grid-cols-4 py-20 px-20">
-      <div className="max-h-[80dvh] min-w-0 flex flex-col justify-between">
+    <div className="relative grid grid-cols-4 gap-8 py-20 px-5 sm:px-10 md:px-20">
+      <div className="h-[80dvh] min-w-0 flex flex-col justify-between">
         <SideBar
           onBuscar={manejarBusqueda}
           limpiar={() => setBusquedaRecibida("")}
