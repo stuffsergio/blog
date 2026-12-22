@@ -48,7 +48,7 @@ body {
   font-family: "HovesRegular", sans-serif;
   /*background-color: var(--gray-300);*/
   background-color: white;
-  color: var(--shade-800);
+  color: var(--shade-900);
   -webkit-font-smoothing: antialiased;
 }
 
