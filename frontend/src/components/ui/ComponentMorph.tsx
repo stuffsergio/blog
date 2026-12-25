@@ -21,7 +21,7 @@ export function ComponentMorph({
   altoInicial,
   fullWidth = false,
   borderInicial = 20,
-  borderFinal = 22,
+  borderFinal = 40,
   childrenInicial,
   childrenFinal,
 }: ComponentMorphProps) {
@@ -150,7 +150,7 @@ export function ComponentMorph({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 4 }}
                 transition={{ duration: 0.15 }}
-                className="p-4"
+                className=""
               >
                 {childrenFinal(() => setIsOpen(false))}
               </motion.div>

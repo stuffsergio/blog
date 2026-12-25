@@ -22,3 +22,10 @@ create table articulo_etiqueta (
     foreign key (articulo_id) references articulo(id) on delete cascade,
     foreign key (etiqueta_id) references etiquetas(id) on delete cascade
 );
+
+create table indices (
+    id int primary key auto_increment,
+    nombre varchar(100) not null,
+    id_articulo int not null,
+    foreign key (id_articulo) references articulo(id)
+)
