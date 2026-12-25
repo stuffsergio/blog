@@ -10,7 +10,7 @@ export default function InputResume({
   manejarCambio,
 }: InputResumeProps) {
   return (
-    <div className="flex-1 w-full flex flex-col justify-start items-start gap-2">
+    <div className="flex-1 w-full h-full flex flex-col justify-start items-start gap-2">
       <label htmlFor="resumen" className="text-xl">
         Resumen
       </label>
@@ -20,8 +20,8 @@ export default function InputResume({
           id="resumen"
           autoComplete="off"
           autoCorrect="off"
-          rows={2}
           value={valor}
+          rows={3}
           onChange={manejarCambio}
           className="resize-none size-full outline-none"
         ></textarea>

@@ -20,7 +20,7 @@ export default function ButtonSubmit({
         type="submit"
         disabled={preparado}
         className="
-                w-full text-xl font-bold py-2 
+                w-full text-2xl font-bold py-3 
                 disabled:cursor-not-allowed disabled:opacity-40"
       >
         <AnimatePresence mode="popLayout" initial={false}>

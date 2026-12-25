@@ -44,7 +44,7 @@ export default function InputImage({ imagen, manejarCambio }: InputImageProps) {
     <Squircle
       cornerRadius={22}
       cornerSmoothing={1}
-      className="flex flex-col justify-center items-center gap-2 border border-(--gray-900)"
+      className="w-full flex flex-col justify-center items-center gap-2 border border-(--gray-900)"
     >
       <label
         htmlFor="imagen"

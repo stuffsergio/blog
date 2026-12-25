@@ -253,3 +253,53 @@ export function Clock({
     </svg>
   );
 }
+
+export function ChevronsLeft({
+  size = 24,
+  ...props
+}: React.SVGProps<SVGSVGElement> & { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="0.833"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <g transform="rotate(180 8 8)">
+        <path d="M3.75 4.5 L7.25 8 L3.75 11.5" />
+        <path d="M8.75 4.5 L12.25 8 L8.75 11.5" />
+      </g>
+    </svg>
+  );
+}
+
+export function ChevronsRight({
+  size = 24,
+  ...props
+}: React.SVGProps<SVGSVGElement> & { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="0.833"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <g>
+        <path d="M3.75 4.5 L7.25 8 L3.75 11.5" />
+        <path d="M8.75 4.5 L12.25 8 L8.75 11.5" />
+      </g>
+    </svg>
+  );
+}
